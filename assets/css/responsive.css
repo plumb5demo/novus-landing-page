@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Responsive rules — mobile-first adjustments layered over style.css
+   Tested widths: 360 375 390 430 576 768 1024 1280 1440 1920
+   ========================================================================== */
+
+/* ----- Large desktop ----- */
+@media (min-width: 1400px) {
+  .container { max-width: 1280px; }
+}
+
+/* Staircase: programme cards rise left-to-right like a learning journey */
+@media (min-width: 1200px) {
+  .journey__list > li:nth-child(1) { padding-top: 4.5rem; }
+  .journey__list > li:nth-child(2) { padding-top: 3rem; }
+  .journey__list > li:nth-child(3) { padding-top: 1.5rem; }
+  .journey { padding-top: .5rem; }
+}
+
+/* Hero form is narrower between 992 and 1199px: stack the paired fields */
+@media (max-width: 1199.98px) {
+  .form-card--hero .field-row { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ----- Below desktop (< 992px) ----- */
+@media (max-width: 991.98px) {
+  :root { --header-h: 68px; }
+  .brand img { height: 44px; }
+  .header-phone span { display: none; }
+  .header-phone { width: 44px; height: 44px; justify-content: center; border-radius: 50%; background: var(--cream); }
+
+  .hero { padding-bottom: 5rem; }
+  .hero__title { max-width: 18ch; }
+  .hero__collage { max-width: 560px; }
+
+  .sticky-cta { display: block; }
+  body { padding-bottom: 84px; }   /* keeps footer clear of the sticky CTA */
+
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .pillar, .pillar:nth-child(4), .pillar:nth-child(5) { grid-column: auto; }
+  .pillar--2, .pillar--5 { margin-top: 0; }
+  .pillar:nth-child(5) { grid-column: 1 / -1; }
+
+  .bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "r1 r1"
+      "p1 r2"
+      "p1 r3"
+      "r4 r5"
+      "p2 p2"
+      "r6 r6";
+  }
+  .tile--p1 { min-height: 420px; }
+
+  .centres { column-gap: 1.75rem; }
+  .centre:nth-child(even) { margin-top: 3rem; }
+
+  .extras__list { grid-template-columns: 1fr 1fr; }
+  .extras__list::before { display: none; }
+  .extra--2, .extra--4 { transform: none; }
+  .extra--2:hover, .extra--4:hover { transform: translateY(-5px); }
+
+  .cta-panel__star { right: 8%; }
+}
+
+/* ----- Tablet portrait and below (< 768px) ----- */
+@media (max-width: 767.98px) {
+  .section-intro { font-size: 1.05rem; }
+
+  .hero__ctas { flex-direction: column; align-items: stretch; }
+  .hero__ctas .btn-novus { width: 100%; }
+  .hero__collage { grid-template-columns: 1fr; margin-top: .5rem; padding-bottom: 2.25rem; max-width: 100%; }
+  .hero__circle { position: absolute; right: 4%; bottom: 0; width: 38%; margin: 0; }
+  .hero__path { display: none; }
+  .hero__blob1 { width: 340px; height: 320px; top: -120px; right: -160px; }
+  .hero__star1 { top: 4%; left: auto; right: 10%; }
+
+  .intro__collage { margin-inline: auto; max-width: 440px; }
+  .intro__dots { left: -12px; }
+
+  .pillars { grid-template-columns: 1fr; gap: 1rem; }
+  .pillar:nth-child(5) { grid-column: auto; }
+  .pillar { padding: 1.6rem 1.4rem; display: grid; grid-template-columns: 56px 1fr; column-gap: 1rem; align-items: start; }
+  .pillar__icon { width: 56px; height: 56px; margin: 0; grid-row: span 2; }
+  .pillar__icon svg { width: 26px; height: 26px; }
+  .pillar__title { font-size: 1.2rem; margin-top: .3rem; }
+  .pillar::after { display: none; }
+  .hero__ctas .btn-novus, .cta-panel__ctas .btn-novus { white-space: normal; }
+
+  .cta-panel { border-radius: var(--radius-lg); }
+  .cta-panel__ctas { flex-direction: column; }
+  .cta-panel__ctas .btn-novus { width: 100%; }
+  .form-card--main { padding: 1.4rem; }
+
+  .bento { grid-template-columns: 1fr; grid-template-areas: none; gap: 1rem; }
+  .bento > * { grid-area: auto !important; }
+  .tile { padding: 1.6rem; }
+  .tile--p1 { min-height: 0; aspect-ratio: 4 / 3; border-radius: 220px 220px var(--radius-lg) var(--radius-lg); }
+  .tile--p2 { min-height: 0; aspect-ratio: 16 / 10; }
+
+  .centres { grid-template-columns: 1fr; row-gap: 2.75rem; }
+  .centre:nth-child(even) { margin-top: 0; }
+  .centre__copy { padding-left: 4.5rem; }
+  .centre__icon { width: 54px; height: 54px; }
+
+  .extras__list { grid-template-columns: 1fr; gap: .85rem; }
+  .extra { flex-direction: row; align-items: center; padding: 1rem 1.15rem; }
+  .extra__icon { flex: none; }
+
+  .site-footer { text-align: left; }
+}
+
+/* ----- Small phones (≤ 430px) ----- */
+@media (max-width: 430px) {
+  .container { padding-inline: 1.15rem; }
+  .brand img { height: 34px; }
+  .header-inner { gap: .5rem; }
+  .header-actions { gap: .5rem; }
+  .site-header .btn-novus--sm { padding: .5rem .8rem; font-size: .82rem; }
+  .hero__title .hl--3 { font-size: .6em; }
+  .hero__circle { border-width: 4px; }
+  .arch--hero { border-width: 4px; }
+  .cta-panel { padding: 1.5rem 1.1rem; }
+  .form-card { border-radius: var(--radius); }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .prog-card__name { font-size: 1.35rem; }
+}
+
+/* ----- 360px ----- */
+@media (max-width: 399.98px) {
+  .header-phone { display: none; }
+  .site-header .btn-novus--sm { font-size: .84rem; padding: .5rem .8rem; }
+  .centre__copy { padding-left: 0; padding-top: 5rem; }
+  .centre__icon { top: 1.25rem; }
+}
