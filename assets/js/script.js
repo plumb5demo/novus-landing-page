@@ -216,10 +216,10 @@
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, CONFIG.requestTimeoutMs || 15000) : null;
     return fetch(CONFIG.leadEndpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      // text/plain keeps this a "simple" request so Google Apps Script accepts it (no CORS preflight).
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),
-      signal: ctrl ? ctrl.signal : undefined,
-      credentials: 'same-origin'
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (res) {
       if (timer) clearTimeout(timer);
       return res.json().catch(function () { return {}; }).then(function (body) {

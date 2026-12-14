@@ -14,7 +14,7 @@
   var CONFIG = window.NOVUS_CONFIG = Object.assign({
     /* Where the lead form POSTs (JSON). Leave empty until a real endpoint exists.
        Use a server-side endpoint so no API keys are exposed in the browser. */
-    leadEndpoint: '',
+    leadEndpoint: 'https://script.google.com/macros/s/AKfycbwhHsiONAAi_tVZWfe13JTv_Nr7XEFmiFmytsbnmQbQWPGOIMdkBdl3zrthg8M7CTV4/exec',
     requestTimeoutMs: 15000,
 
     /* Redirect after a confirmed successful submission. Set '' to stay on the page. */
