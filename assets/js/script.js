@@ -65,8 +65,11 @@
     }
     // Small stagger for siblings in grids
     items.forEach(function (el) {
-      var siblings = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); });
-      var i = siblings.indexOf(el);
+      var host = el.parentElement.tagName === 'LI' ? el.parentElement : el;   // cards wrapped in <li> stagger by column
+      var siblings = el.parentElement.tagName === 'LI'
+        ? Array.prototype.slice.call(host.parentElement.children)
+        : Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); });
+      var i = siblings.indexOf(host);
       if (i > 0) {
         el.style.transitionDelay = Math.min(i, 5) * 90 + 'ms';
         // drop the delay once shown so hover effects stay snappy

@@ -69,7 +69,7 @@ body {
   font-size: var(--fs-body);
   line-height: 1.7;
   color: var(--ink);
-  background: var(--paper), var(--ivory);
+  background: var(--ivory);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -97,7 +97,8 @@ svg use { pointer-events: none; }
 
 .section { position: relative; padding-block: var(--section-y); }
 .section--cream { background: var(--paper), var(--cream); }
-.section--ivory { background: var(--paper), var(--ivory); }
+.section--ivory { background: var(--ivory); }
+.section.reasons { background: #eef4dc; }
 
 .section-head { max-width: 760px; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
 .section-head--center { margin-inline: auto; text-align: center; }
@@ -552,10 +553,29 @@ svg use { pointer-events: none; }
 }
 
 /* Google rating badge */
-.rating-badge { margin: .75rem 0 0; font-size: 1.05rem; color: var(--navy-2); }
-.rating-badge__stars { color: #f5a623; letter-spacing: 2px; font-size: 1.2rem; }
+.rating-badge { margin: .9rem 0 0; font-size: clamp(1.15rem, 1rem + .6vw, 1.4rem); color: var(--navy-2); }
+.rating-badge strong { font-size: 1.15em; color: var(--navy); }
+.rating-badge__stars { color: #f5a623; letter-spacing: 3px; font-size: 1.35em; vertical-align: -.08em; }
 
 /* Parent reviews: clean white band; videos: soft warm yellow (both from the brand palette) */
 .section.testimonials { background: #fff; }
 .testimonials .quote { background: var(--ivory); border: 1px solid var(--line); box-shadow: 0 14px 34px -22px rgba(18,33,72,.3); }
 .section.videos { background: #fff4d1; }
+
+/* ---------------- Cards sliding in from the left and right as you scroll ---------------- */
+/* Programme cards: first two come from the left, last two from the right */
+.js .journey__list > li:nth-child(-n+2) .prog-card.reveal { --rv: translateX(-110px) rotate(-3deg); }
+.js .journey__list > li:nth-child(n+3) .prog-card.reveal { --rv: translateX(110px) rotate(3deg); }
+/* "Why parents" tiles: left column from the left, right column from the right, middle rises up */
+.js .tile--r1.reveal, .js .tile--r3.reveal { --rv: translateX(-110px) rotate(-2deg); }
+.js .tile--r2.reveal, .js .tile--r5.reveal, .js .tile--r6.reveal { --rv: translateX(110px) rotate(2deg); }
+.js .tile--p1.reveal, .js .tile--r4.reveal, .js .tile--p2.reveal { --rv: translateY(70px) scale(.9); }
+/* Extra learning experiences alternate sides */
+.js .extras__list .extra.reveal:nth-child(odd) { --rv: translateX(-70px); }
+.js .extras__list .extra.reveal:nth-child(even) { --rv: translateX(70px); }
+@media (max-width: 767.98px) {
+  .js .journey__list > li:nth-child(odd) .prog-card.reveal { --rv: translateX(-50px); }
+  .js .journey__list > li:nth-child(even) .prog-card.reveal { --rv: translateX(50px); }
+  .js .tile--r1.reveal, .js .tile--r3.reveal { --rv: translateX(-50px); }
+  .js .tile--r2.reveal, .js .tile--r5.reveal, .js .tile--r6.reveal { --rv: translateX(50px); }
+}
