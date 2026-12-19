@@ -7,7 +7,6 @@
   var CONFIG = window.NOVUS_CONFIG || {};
   var Tracking = window.NovusTracking || { getAttribution: function () { return {}; }, trackLead: function () {}, trackCta: function () {}, attributionKeys: [] };
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PHONE_DISPLAY = '+91 9632734433';
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
@@ -260,11 +259,37 @@
     });
   }
 
+  /* Sheet 2 copy: after Sheet 1 has confirmed the lead, the same lead is also sent to the
+     private Sheet 2 script (separate Google account). It never changes what the visitor sees.
+     A retry reuses the same submission_id, so Sheet 2 never gets a duplicate row. */
+  function sendSheet2Copy(payload) {
+    if (!CONFIG.sheet2Endpoint) return Promise.resolve();
+    var send = function () {
+      return fetch(CONFIG.sheet2Endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(function (res) { return res.json(); }).then(function (body) {
+        if (!body || body.success !== true) throw new Error('sheet2_' + (body && body.error ? body.error : 'failed'));
+      });
+    };
+    return send().catch(function () {
+      return new Promise(function (r) { setTimeout(r, 1200); }).then(send);   // one retry
+    }).catch(function (e) {
+      if (window.console) console.warn('[Novus] Sheet 2 copy failed', e);
+    });
+  }
+
+  function makeSubmissionId() {
+    try { if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID(); } catch (e) {}
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+  }
+
   function errorMessage(err) {
-    var call = ' Please try again, or call us on <a href="tel:+919632734433">' + PHONE_DISPLAY + '</a>.';
+    var call = ' Please try again in a moment.';
     if (err && err.message === 'not_configured') {
       if (window.console) console.warn('[Novus] NOVUS_CONFIG.leadEndpoint is empty — form submissions are not connected yet.');
-      return 'Online enquiries are not available right now. Please call us on <a href="tel:+919632734433">' + PHONE_DISPLAY + '</a>.';
+      return 'Online enquiries are not available right now. Please try again later.';
     }
     if (err && err.name === 'AbortError') return 'The request took too long.' + call;
     if (!navigator.onLine) return 'You appear to be offline.' + call;
@@ -294,7 +319,8 @@
       form_location: form.getAttribute('data-lead-form'),
       headline_variant: headlineVariant,
       page_url: window.location.href.split('#')[0],
-      submitted_at: new Date().toISOString()
+      submitted_at: new Date().toISOString(),
+      submission_id: makeSubmissionId()
     };
     Tracking.attributionKeys.forEach(function (k) { payload[k] = form.elements[k] ? form.elements[k].value : ''; });
 
@@ -310,7 +336,13 @@
         $$('input, select', f).forEach(function (i) { i.disabled = true; });
       });
       setStatus(form, 'success', '<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Thank you! Your details have been received.</span>');
-      if (CONFIG.thankYouUrl) setTimeout(function () { window.location.href = CONFIG.thankYouUrl; }, 600);
+      var copy = sendSheet2Copy(payload);
+      if (CONFIG.thankYouUrl) {
+        // Open the thank-you page once the Sheet 2 copy is done (never wait more than 4 seconds)
+        Promise.race([copy, new Promise(function (r) { setTimeout(r, 4000); })]).then(function () {
+          setTimeout(function () { window.location.href = CONFIG.thankYouUrl; }, 300);
+        });
+      }
     }).catch(function (err) {
       $$('[data-lead-form]').forEach(function (f) { setLoading(f, false); });
       setStatus(form, 'error', '<svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span>' + errorMessage(err) + '</span>');

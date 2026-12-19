@@ -14,7 +14,10 @@
   var CONFIG = window.NOVUS_CONFIG = Object.assign({
     /* Where the lead form POSTs (JSON). Leave empty until a real endpoint exists.
        Use a server-side endpoint so no API keys are exposed in the browser. */
-    leadEndpoint: 'https://script.google.com/macros/s/AKfycbyt2xwtcrI_w6ijTDV_8agj5iXDr1MX4cvIP91cegS7wBZJC08rirWvu1uqxrQ8CqST/exec',
+    leadEndpoint: 'https://script.google.com/macros/s/AKfycbyGUNOWTlyhApes873sGgClSDXWPixCY3K1nq5icZPJ5XQs0WeiYq20ac-RcCm7CBQx/exec',
+    /* Sheet 2 (private copy, novuselc2026@gmail.com): every confirmed lead is also sent here.
+       Leave '' to switch the copy off. */
+    sheet2Endpoint: 'https://script.google.com/macros/s/AKfycbxJTAtRtQHtFCyYicjzAZ92-J8l2h6IG6wlTqPnmGhXpN9DGukZy1dxvoVnzCNi1zqY/exec',
     requestTimeoutMs: 15000,
 
     /* Redirect after a confirmed successful submission. Set '' to stay on the page. */
